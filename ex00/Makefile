@@ -1,6 +1,8 @@
 NAME = megaphone
 
-CC = c++
+CXX = c++
+
+CXXFLAGS = -Wall -Wextra -Werror
 
 SRC = megaphone.cpp
 
@@ -9,7 +11,10 @@ OBJ = megaphone.o
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(OBJ) -o $(NAME)
+	$(CXX) $(OBJ) -o $(NAME)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
