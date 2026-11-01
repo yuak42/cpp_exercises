@@ -3,7 +3,7 @@
 
 int	main(int ac, char **av)
 {
-	if (!av[1])
+	if (ac == 1)
 	{
 		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << std::endl;
 		return (0);
