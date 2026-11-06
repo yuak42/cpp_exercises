@@ -1,8 +1,8 @@
-NAME = PhoneBook
+NAME = Phone
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = PhoneBook.cpp
+SRC = Phone.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
@@ -20,7 +20,6 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean
-	make all
+re: fclean all
 
 .PHONY: all clean fclean re
