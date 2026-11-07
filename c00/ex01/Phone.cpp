@@ -4,6 +4,7 @@
 
 int	main()
 {
+	std::array<Contact, 8> book;
 	std::string cmd;
 	while (1)
 	{
@@ -11,6 +12,7 @@ int	main()
 		std::cin >> cmd;
 		if (cmd == "EXIT")
 			break ;
+		if (cmd == "")
 	}
 
 	return 0;

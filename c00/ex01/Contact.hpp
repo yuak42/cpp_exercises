@@ -3,9 +3,9 @@
 
 class Contact
 {
-private:
-	
-public:
+	private:
+		
+	public:
 
 };
 
