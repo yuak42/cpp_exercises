@@ -1,11 +1,9 @@
 NAME = megaphone
 
 CXX = c++
-
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 SRC = megaphone.cpp
-
 OBJ = megaphone.o
 
 all: $(NAME)
@@ -22,7 +20,6 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean
-	make all
+re: fclean .WAIT all
 
 .PHONY: all clean fclean re
