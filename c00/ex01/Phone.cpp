@@ -2,6 +2,7 @@
 
 #include "Contact.hpp"
 #include "PhoneBook.hpp"
+#include "cmd_utils.h"
 
 int	main()
 {
@@ -11,19 +12,19 @@ int	main()
 	Contact bob("Bob", "Jam", "Mouse", "123", "secret");
 	phone_book.addContact(bob);
 
-	bob.printContact();
+	while (1)
+	{
+		std::cout << "> ";
+		std::cin >> cmd;
+		if (cmd == "ADD")
+			cmd_add(phone_book);
+		else if (cmd == "SEARCH")
+			break ;
+		else if (cmd == "EXIT")
+			break ;
+	}
 
-	// while (1)
-	// {
-	// 	std::cout << "> ";
-	// 	std::cin >> cmd;
-	// 	if (cmd == "ADD")
-	// 		break ;
-	// 	else if (cmd == "SEARCH")
-	// 		break ;
-	// 	else if (cmd == "EXIT")
-	// 		break ;
-	// }
+	phone_book.printContactArray();
 
 	return 0;
 }

@@ -32,6 +32,17 @@ class PhoneBook
 				this->_contactArray[7] = newContact;
 			}
 		}
+
+		void	printContactArray()
+		{
+			int	i = 0;
+
+			while (i < this->_contactNumber)
+			{
+				this->_contactArray[i].printContact();
+				i++;
+			}
+		}
 };
 
 #endif

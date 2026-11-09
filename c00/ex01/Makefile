@@ -2,7 +2,7 @@ NAME = Phone
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = Phone.cpp
+SRC = Phone.cpp cmd_utils.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
@@ -20,6 +20,7 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean all
+re: fclean
+	make all
 
 .PHONY: all clean fclean re
