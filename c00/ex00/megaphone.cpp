@@ -11,9 +11,9 @@ int	main(int ac, char **av)
 	for (int i = 1; i < ac; i++)
 	{
 		std::string str = av[i];
-		for (int j = 0; j < (int)str.length(); j++)
+		for (int j = 0; j < static_cast<int>(str.length()); j++)
 		{
-			std::cout << (char)std::toupper(str[j]);
+			std::cout << static_cast<char>(std::toupper(str[j]));
 		}
 	}
 	std::cout << std::endl;
