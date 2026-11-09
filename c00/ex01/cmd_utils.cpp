@@ -5,6 +5,7 @@
 #include "PhoneBook.hpp"
 
 static std::string	get_input(std::string inputType);
+static std::string	get_phone_number();
 
 void	cmd_add(PhoneBook *phone_book)
 {
@@ -12,7 +13,7 @@ void	cmd_add(PhoneBook *phone_book)
 	std::string	firstName = get_input("First Name");
 	std::string	lastName = get_input("Last Name");
 	std::string	nickName = get_input("Nick Name");
-	std::string	phoneNumber = get_input("Phone Number");
+	std::string	phoneNumber = get_phone_number();
 	std::string	darkestSecret = get_input("Darkest Secret");
 	std::cout << std::endl;
 
@@ -33,6 +34,46 @@ static std::string	get_input(std::string inputType)
 		std::cout << inputType << " cannot be empty!" << std::endl;
 	}
 	return input;
+}
+
+// ITU-T E.164 standards
+static std::string	get_phone_number()
+{
+	std::string	phone_number;
+
+	while (1)
+	{
+		std::cout << "Phone Number: ";
+		std::getline(std::cin, phone_number);
+		if (phone_number.empty())
+			std::cout << "Phone Number cannot be empty!" << std::endl;
+		else if (phone_number[0] != '+')
+			std::cout << "Phone Number must start with '+'!" << std::endl;
+		else if (phone_number.length() > 16)
+			std::cout << "Phone Number cannot be longer than 16 characters!" << std::endl;
+		else if (phone_number.length() == 1)
+			std::cout << "Phone Number must include at least 1 digit!" << std::endl;
+		else
+		{
+			int	is_format_wrong = 0;
+			int	i = 1;
+			while (phone_number[i])
+			{
+				if (!std::isdigit(phone_number[i]))
+				{
+					is_format_wrong = 1;
+					std::cout << "Phone Number must be include only digits after '+' symbol!" << std::endl;
+					break ;
+				}
+				i++;
+			}
+			if (is_format_wrong)
+				continue ;
+			break ;
+		}
+	}
+
+	return phone_number;
 }
 
 static void	print_contact(Contact contact, int index);
