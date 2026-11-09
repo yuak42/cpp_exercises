@@ -19,7 +19,7 @@ int	main()
 		if (cmd == "ADD")
 			cmd_add(&phone_book);
 		else if (cmd == "SEARCH")
-			break ;
+			cmd_search(phone_book);
 		else if (cmd == "EXIT")
 			break ;
 	}

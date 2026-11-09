@@ -43,6 +43,16 @@ class PhoneBook
 				i++;
 			}
 		}
+
+		Contact	getContactByIndex(int index)
+		{
+			return this->_contactArray[index];
+		}
+
+		int		getContactNumber()
+		{
+			return this->_contactNumber;
+		}
 };
 
 #endif
