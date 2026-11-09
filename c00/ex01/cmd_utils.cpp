@@ -1,6 +1,6 @@
 #include "PhoneBook.hpp"
 
-void	cmd_add(PhoneBook phone_book)
+void	cmd_add(PhoneBook *phone_book)
 {
 	std::string	firstName;
 	std::string	lastName;
@@ -55,5 +55,5 @@ void	cmd_add(PhoneBook phone_book)
 
 	Contact		newContact(firstName, lastName, nickName, phoneNumber, darkestSecret);
 
-	phone_book.addContact(newContact);
+	phone_book->addContact(newContact);
 }

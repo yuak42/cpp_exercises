@@ -17,7 +17,7 @@ int	main()
 		std::cout << "> ";
 		std::cin >> cmd;
 		if (cmd == "ADD")
-			cmd_add(phone_book);
+			cmd_add(&phone_book);
 		else if (cmd == "SEARCH")
 			break ;
 		else if (cmd == "EXIT")
