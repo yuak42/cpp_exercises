@@ -1,5 +1,6 @@
 #include <iostream>
 #include <iomanip>
+#include <cctype>
 
 #include "PhoneBook.hpp"
 
@@ -38,10 +39,34 @@ void	cmd_search(PhoneBook phone_book)
 {
 	int	contact_number = phone_book.getContactNumber();
 	int	i = 0;
+
+	std::cout	<< std::setw(10) << "Index" << "|"
+				<< std::setw(10) << "First Name" << "|"
+				<< std::setw(10) << "Last Name" << "|"
+				<< std::setw(10) << "Nick Name" << "\n";
 	while (i < contact_number)
 	{
 		print_contact(phone_book.getContactByIndex(i), i);
 		i++;
+	}
+	std::cout << std::endl;
+
+	int			index;
+	std::string	indexStr;
+	while (1)
+	{
+		std::cout << "Enter index (0-" << phone_book.getContactNumber() - 1 << "): ";
+		std::getline(std::cin, indexStr);
+		if (indexStr.length() == 1 && std::isdigit(indexStr[0]))
+		{
+			index = static_cast<int>(indexStr[0]) - static_cast<int>('0');
+			if (index < phone_book.getContactNumber())
+				break ;
+			else
+				std::cout << "Wrong range!" << std::endl;
+		}
+		else
+			std::cout << "Wrong index format!" << std::endl;
 	}
 }
 
