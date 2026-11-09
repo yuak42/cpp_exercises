@@ -67,10 +67,21 @@ void	cmd_search(PhoneBook phone_book)
 
 static void	print_contact(Contact contact, int index)
 {
-	std::cout	<< std::setw(10) << index << "|"
-				<< std::setw(10) << contact.getFirstName() << "|"
-				<< std::setw(10) << contact.getLastName() << "|"
-				<< std::setw(10) << contact.getNickName() << "\n";
+	std::cout	<< std::setw(10) << index << "|";
+	if (contact.getFirstName().length() >= 10)
+		std::cout	<< std::setw(10) << contact.getFirstName().substr(0, 9) << "." << "|";
+	else
+		std::cout	<< std::setw(10) << contact.getFirstName() << "|";
+
+	if (contact.getLastName().length() >= 10)
+		std::cout	<< std::setw(10) << contact.getLastName().substr(0, 9) << "." << "|";
+	else
+		std::cout	<< std::setw(10) << contact.getLastName() << "|";
+
+	if (contact.getNickName().length() >= 10)
+		std::cout	<< std::setw(10) << contact.getNickName().substr(0, 9) << "." << "\n";
+	else
+		std::cout	<< std::setw(10) << contact.getNickName() << "\n";
 }
 
 static void	print_table(PhoneBook phone_book)
