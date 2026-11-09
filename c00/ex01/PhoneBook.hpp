@@ -1,13 +1,37 @@
 #ifndef PHONEBOOK_HPP
 #define PHONEBOOK_HPP
 
+#include "Contact.hpp"
+
 class PhoneBook
 {
 	private:
-		std::array<Contact, 8>	contacts;
+		Contact	_contactArray[8];
+		int		_contactNumber;
 	public:
-		size_t	size;
+		PhoneBook()
+		{
+			this->_contactNumber = 0;
+		}
 
+		void	addContact(Contact newContact)
+		{
+			if (this->_contactNumber < 8)
+			{
+				this->_contactArray[_contactNumber] = newContact;
+				this->_contactNumber++;
+			}
+			else
+			{
+				int	i = 7;
+				while (i > 0)
+				{
+					this->_contactArray[i - 1] = this->_contactArray[i];
+					i--;
+				}
+				this->_contactArray[7] = newContact;
+			}
+		}
 };
 
 #endif
