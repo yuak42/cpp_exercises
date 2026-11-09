@@ -13,6 +13,8 @@ class PhoneBook
 
 		void	addContact(Contact newContact);
 		void	printContactArray();
+
+		// Getter Functions
 		Contact	getContactByIndex(int index);
 		int		getContactNumber();
 };

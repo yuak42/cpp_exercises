@@ -36,6 +36,7 @@ void	PhoneBook::printContactArray()
 	}
 }
 
+// Getter Functions
 Contact	PhoneBook::getContactByIndex(int index)
 {
 	return this->_contactArray[index];
