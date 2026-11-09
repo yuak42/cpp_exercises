@@ -32,7 +32,7 @@ static std::string	get_input(std::string inputType)
 	return input;
 }
 
-static void	print_contact(Contact contact);
+static void	print_contact(Contact contact, int index);
 
 void	cmd_search(PhoneBook phone_book)
 {
@@ -40,12 +40,15 @@ void	cmd_search(PhoneBook phone_book)
 	int	i = 0;
 	while (i < contact_number)
 	{
-		print_contact(phone_book.getContactByIndex(i));
+		print_contact(phone_book.getContactByIndex(i), i);
 		i++;
 	}
 }
 
-static void	print_contact(Contact contact)
+static void	print_contact(Contact contact, int index)
 {
-	std::cout << std::setw(10) << contact.getFirstName() << std::endl;
+	std::cout	<< std::setw(10) << index << "|"
+				<< std::setw(10) << contact.getFirstName() << "|"
+				<< std::setw(10) << contact.getLastName() << "|"
+				<< std::setw(10) << contact.getNickName() << "\n";
 }
