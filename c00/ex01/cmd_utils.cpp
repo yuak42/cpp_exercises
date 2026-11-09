@@ -21,8 +21,8 @@ static std::string	getInput(std::string inputType)
 	while (1)
 	{
 		std::cout << inputType << ": ";
-		std::cin >> input;
-		if (input != "")
+		std::getline(std::cin, input);
+		if (!input.empty())
 			break ;
 		std::cout << inputType << " cannot be empty!" << std::endl;
 	}
