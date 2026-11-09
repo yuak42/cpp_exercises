@@ -23,11 +23,11 @@ class PhoneBook
 			}
 			else
 			{
-				int	i = 7;
-				while (i > 0)
+				int	i = 1;
+				while (i < 8)
 				{
 					this->_contactArray[i - 1] = this->_contactArray[i];
-					i--;
+					i++;
 				}
 				this->_contactArray[7] = newContact;
 			}
