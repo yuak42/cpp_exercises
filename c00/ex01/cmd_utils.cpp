@@ -8,11 +8,13 @@ static std::string	get_input(std::string inputType);
 
 void	cmd_add(PhoneBook *phone_book)
 {
+	std::cout << std::endl;
 	std::string	firstName = get_input("First Name");
 	std::string	lastName = get_input("Last Name");
 	std::string	nickName = get_input("Nick Name");
 	std::string	phoneNumber = get_input("Phone Number");
 	std::string	darkestSecret = get_input("Darkest Secret");
+	std::cout << std::endl;
 
 	Contact		newContact(firstName, lastName, nickName, phoneNumber, darkestSecret);
 
@@ -34,22 +36,12 @@ static std::string	get_input(std::string inputType)
 }
 
 static void	print_contact(Contact contact, int index);
+static void	print_table(PhoneBook phone_book);
 
 void	cmd_search(PhoneBook phone_book)
 {
-	int	contact_number = phone_book.getContactNumber();
-	int	i = 0;
-
-	std::cout	<< std::setw(10) << "Index" << "|"
-				<< std::setw(10) << "First Name" << "|"
-				<< std::setw(10) << "Last Name" << "|"
-				<< std::setw(10) << "Nick Name" << "\n";
-	while (i < contact_number)
-	{
-		print_contact(phone_book.getContactByIndex(i), i);
-		i++;
-	}
 	std::cout << std::endl;
+	print_table(phone_book);
 
 	int			index;
 	std::string	indexStr;
@@ -68,6 +60,9 @@ void	cmd_search(PhoneBook phone_book)
 		else
 			std::cout << "Wrong index format!" << std::endl;
 	}
+	std::cout << std::endl;
+	phone_book.getContactByIndex(index).printContact();
+	std::cout << std::endl;
 }
 
 static void	print_contact(Contact contact, int index)
@@ -76,4 +71,21 @@ static void	print_contact(Contact contact, int index)
 				<< std::setw(10) << contact.getFirstName() << "|"
 				<< std::setw(10) << contact.getLastName() << "|"
 				<< std::setw(10) << contact.getNickName() << "\n";
+}
+
+static void	print_table(PhoneBook phone_book)
+{
+	int	contact_number = phone_book.getContactNumber();
+	int	i = 0;
+
+	std::cout	<< std::setw(10) << "Index" << "|"
+				<< std::setw(10) << "First Name" << "|"
+				<< std::setw(10) << "Last Name" << "|"
+				<< std::setw(10) << "Nick Name" << "\n";
+	while (i < contact_number)
+	{
+		print_contact(phone_book.getContactByIndex(i), i);
+		i++;
+	}
+	std::cout << std::endl;
 }
