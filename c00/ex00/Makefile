@@ -1,5 +1,7 @@
 NAME = megaphone
 
+MAKEFLAGS += --no-print-directory
+
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
@@ -20,6 +22,8 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean .WAIT all
+re:
+	$(MAKE) fclean
+	$(MAKE) all
 
 .PHONY: all clean fclean re
