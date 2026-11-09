@@ -1,5 +1,6 @@
 NAME = Phone
 
+MAKE = make
 CXX = c++
 INCLUDE = -IContact -IPhoneBook
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 
@@ -11,7 +12,7 @@ OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CXX) $(CXXFLAGS) $(INCLUDE) $(OBJ) -o $(NAME)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) $(INCLUDE) -c $< -o $@
@@ -22,7 +23,6 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean
-	make all
+re: fclean .WAIT all
 
 .PHONY: all clean fclean re
