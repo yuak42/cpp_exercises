@@ -1,13 +1,13 @@
 NAME = Phone
 
-MAKE = make
+MAKEFLAGS += --no-print-directory
+
 CXX = c++
 INCLUDE = -IContact -IPhoneBook
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 
 
 SRC = Phone.cpp cmd_utils.cpp Contact/Contact.cpp PhoneBook/PhoneBook.cpp
 OBJ = $(SRC:.cpp=.o)
-
 
 all: $(NAME)
 
@@ -23,6 +23,8 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean .WAIT all
+re:
+	$(MAKE) fclean
+	$(MAKE) all
 
 .PHONY: all clean fclean re
