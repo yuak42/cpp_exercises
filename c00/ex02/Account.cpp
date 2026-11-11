@@ -13,42 +13,41 @@ int Account::_totalNbWithdrawals = 0;
 	/* staic member functions*/
 int	Account::getNbAccounts( void )
 {
-	return 0;
+	return _nbAccounts;
 }
 
 int	Account::getTotalAmount( void )
 {
-	return 0;
+	return _totalAmount;
 }
 
 int	Account::getNbDeposits( void )
 {
-	return 0;
+	return _totalNbDeposits;
 }
 
 int	Account::getNbWithdrawals( void )
 {
-	return 0;
+	return _totalNbWithdrawals;
 }
 
 void	Account::displayAccountsInfos( void )
 {
 	Account::_displayTimestamp();
-	std::cout	<< "accounts:" << _nbAccounts << ";"
-				<< "total:" << _totalAmount << ";"
-				<< "deposits:" << _totalNbDeposits << ";"
-				<< "withdrawals:" << _totalNbWithdrawals << std::endl;
+	std::cout	<< "accounts:" << getNbAccounts() << ";"
+				<< "total:" << getTotalAmount() << ";"
+				<< "deposits:" << getNbDeposits() << ";"
+				<< "withdrawals:" << getNbWithdrawals() << std::endl;
 }
 
 	/* constructor & destructor */
 Account::Account(  int initial_deposit )
 {
 	Account::_displayTimestamp();
-	this->_accountIndex = _nbAccounts;
+	this->_accountIndex = getNbAccounts();
 	this->_amount = initial_deposit;
 	this->_nbDeposits = 0;
 	this->_nbWithdrawals = 0;
-	// Account::_displayTimestamp();
 	std::cout	<< "index:" << this->_accountIndex << ";"
 				<< "amount:" << this->_amount << ";"
 				<< "created" << std::endl;
@@ -70,6 +69,9 @@ void	Account::makeDeposit( int deposit )
 	Account::_displayTimestamp();
 	int	p_amount = this->_amount;
 	this->_amount += deposit;
+	this->_nbDeposits++;
+	_totalNbDeposits++;
+	_totalAmount += deposit;
 	std::cout	<< "index:" << this->_accountIndex << ";"
 				<< "p_amount:" << p_amount << ";"
 				<< "deposit:" << deposit << ";"
@@ -90,9 +92,12 @@ bool	Account::makeWithdrawal( int withdrawal )
 	int	p_amount = this->_amount;
 	this->_amount -= withdrawal;
 	this->_nbWithdrawals++;
+	_totalAmount -= withdrawal;
+	_totalNbWithdrawals++;
 	std::cout	<< "index:" << this->_accountIndex << ";"
 				<< "p_amount:" << p_amount << ";"
 				<< "withdrawal:" << withdrawal << ";"
+				<< "amount:" << this->_amount << ";"
 				<< "nb_withdrawals:" << this->_nbWithdrawals << std::endl;
 	
 	return true;
