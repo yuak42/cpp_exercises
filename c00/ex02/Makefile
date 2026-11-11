@@ -1,4 +1,4 @@
-NAME = Test
+NAME = tests
 
 MAKEFLAGS += --no-print-directory
 

@@ -3,7 +3,7 @@ NAME = phone
 MAKEFLAGS += --no-print-directory
 
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98 
+CXXFLAGS = -std=c++98 -Wall -Wextra -Werror
 
 SRC = main.cpp cmd_utils.cpp Contact.cpp PhoneBook.cpp
 OBJ = $(SRC:.cpp=.o)
@@ -19,7 +19,8 @@ $(NAME): $(OBJ)
 clean:
 	rm -f $(OBJ)
 
-fclean: clean
+fclean:
+	$(MAKE) clean
 	rm -f $(NAME)
 
 re:
