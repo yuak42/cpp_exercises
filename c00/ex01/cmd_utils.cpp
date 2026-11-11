@@ -115,7 +115,7 @@ void	cmd_search(PhoneBook phone_book)
 static void	print_contact(Contact contact, int index)
 {
 	std::cout	<< std::setw(10) << index << "|";
-	if (contact.getFirstName().length() >= 10)
+	if (contact.getFirstName().length() > 10)
 		std::cout	<< std::setw(10) << contact.getFirstName().substr(0, 9) + "." << "|";
 	else
 		std::cout	<< std::setw(10) << contact.getFirstName() << "|";
