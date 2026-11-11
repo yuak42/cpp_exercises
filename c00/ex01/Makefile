@@ -3,10 +3,9 @@ NAME = Phone
 MAKEFLAGS += --no-print-directory
 
 CXX = c++
-INCLUDE = -IContact -IPhoneBook
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 
 
-SRC = Phone.cpp cmd_utils.cpp Contact/Contact.cpp PhoneBook/PhoneBook.cpp
+SRC = Phone.cpp cmd_utils.cpp Contact.cpp PhoneBook.cpp
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
@@ -15,7 +14,7 @@ $(NAME): $(OBJ)
 	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 %.o: %.cpp
-	$(CXX) $(CXXFLAGS) $(INCLUDE) -c $< -o $@
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
