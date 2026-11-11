@@ -66,8 +66,15 @@ Account::~Account( void )
 	/* member functions */
 void	Account::makeDeposit( int deposit )
 {
-	(void) deposit;
-}
+	// timestamp
+	int	p_amount = this->_amount;
+	this->_amount += deposit;
+	std::cout	<< "index:" << this->_accountIndex << ";"
+				<< "p_amount:" << p_amount << ";"
+				<< "deposit:" << deposit << ";"
+				<< "amount:" << this->_amount << ";"
+				<< "nb_deposits:" << this->_nbDeposits << std::endl;	
+	}
 
 bool	Account::makeWithdrawal( int withdrawal )
 {
