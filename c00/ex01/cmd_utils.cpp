@@ -82,6 +82,12 @@ static void	print_table(PhoneBook phone_book);
 void	cmd_search(PhoneBook phone_book)
 {
 	std::cout << std::endl;
+	if (phone_book.getContactNumber() == 0)
+	{
+		std::cout << "There is no contact right now!" << std::endl << std::endl;
+		return ;
+	}
+
 	print_table(phone_book);
 
 	int			index;
