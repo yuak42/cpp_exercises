@@ -55,14 +55,14 @@ static std::string	get_phone_number()
 			std::cout << "Phone Number must include at least 1 digit!" << std::endl;
 		else
 		{
-			int	is_format_wrong = 0;
+			bool	is_format_wrong = false;
 			int	i = 1;
 			while (phone_number[i])
 			{
 				if (!std::isdigit(phone_number[i]))
 				{
-					is_format_wrong = 1;
-					std::cout << "Phone Number must be include only digits after '+' symbol!" << std::endl;
+					is_format_wrong = true;
+					std::cout << "Phone Number must include only digits after '+' symbol!" << std::endl;
 					break ;
 				}
 				i++;

@@ -1,10 +1,7 @@
 #include "Contact.hpp"
 #include "PhoneBook.hpp"
 
-PhoneBook::PhoneBook()
-{
-	this->_contactNumber = 0;
-}
+PhoneBook::PhoneBook() { this->_contactNumber = 0; }
 
 void	PhoneBook::addContact(Contact newContact)
 {
