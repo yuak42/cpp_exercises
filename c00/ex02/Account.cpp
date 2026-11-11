@@ -60,7 +60,9 @@ Account::Account(  int initial_deposit )
 
 Account::~Account( void )
 {
-
+	std::cout	<< "index:" << this->_accountIndex << ";"
+				<< "amount:" << this->_amount << ";"
+				<< "closed" << std::endl;
 }
 
 	/* member functions */
