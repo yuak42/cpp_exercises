@@ -78,7 +78,21 @@ void	Account::makeDeposit( int deposit )
 
 bool	Account::makeWithdrawal( int withdrawal )
 {
-	(void) withdrawal;
+	if (withdrawal > this->_amount)
+	{ // refuse to withdraw
+		std::cout	<< "index:" << this->_accountIndex << ";"
+					<< "p_amount:" << this->_amount << ";"
+					<< "withdrawal:refused" << std::endl; 
+		return false;
+	}
+	int	p_amount = this->_amount;
+	this->_amount -= withdrawal;
+	this->_nbWithdrawals++;
+	std::cout	<< "index:" << this->_accountIndex << ";"
+				<< "p_amount:" << p_amount << ";"
+				<< "withdrawal:" << withdrawal << ";"
+				<< "nb_withdrawals:" << this->_nbWithdrawals << std::endl;
+	
 	return true;
 }
 
