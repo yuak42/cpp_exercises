@@ -1,11 +1,11 @@
-NAME = Phone
+NAME = phone
 
 MAKEFLAGS += --no-print-directory
 
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 
 
-SRC = Phone.cpp cmd_utils.cpp Contact.cpp PhoneBook.cpp
+SRC = main.cpp cmd_utils.cpp Contact.cpp PhoneBook.cpp
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
