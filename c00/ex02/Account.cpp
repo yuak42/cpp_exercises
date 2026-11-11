@@ -1,11 +1,18 @@
 #include "Account.hpp"
 
-int	getNbAccounts( void )
+int Account::_nbAccounts = 0;
+int Account::_totalAmount = 0;
+int Account::_totalNbDeposits = 0;
+int Account::_totalNbWithdrawals = 0;
+
+/* public */
+	/* staic member functions*/
+int	Account::getNbAccounts( void )
 {
 
 }
 
-int	getTotalAmount( void )
+int	Account::getTotalAmount( void )
 {
 
 }
@@ -25,7 +32,42 @@ void	Account::displayAccountsInfos( void )
 
 }
 
-Account::Account( int initial_deposit )
+	/* constructor & destructor */
+Account::Account(  int initial_deposit )
+{
+	_nbAccounts++;
+	this->_amount = inital_deposit;
+}
+
+Account::~Account( void )
 {
 
 }
+
+	/* member functions */
+void	Account::makeDeposit( int deposit )
+{
+
+}
+
+bool	Account::makeWithdrawal( int withdrawal )
+{
+
+}
+
+int		Account::checkAmount( void ) const
+{
+
+}
+
+void	Account::displayStatus( void ) const
+{
+
+}
+
+/* private */
+void	Account::_displayTimestamp( void )
+{
+
+}
+

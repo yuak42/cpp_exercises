@@ -1,2 +1,3 @@
-# CPP1
-*This project has been created as part of the 42 curriculum by yuak*
+# CPP_Exercises
+
+_This project has been created as part of the 42 curriculum by yuak_
