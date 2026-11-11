@@ -10,13 +10,13 @@ int Account::_totalNbWithdrawals = 0;
 
 /* public */
 	/* static member functions*/
-int	Account::getNbAccounts( void ) { return _nbAccounts; }
+int	Account::getNbAccounts( void ) { return Account::_nbAccounts; }
 
-int	Account::getTotalAmount( void ) { return _totalAmount; }
+int	Account::getTotalAmount( void ) { return Account::_totalAmount; }
 
-int	Account::getNbDeposits( void ) { return _totalNbDeposits; }
+int	Account::getNbDeposits( void ) { return Account::_totalNbDeposits; }
 
-int	Account::getNbWithdrawals( void ) { return _totalNbWithdrawals; }
+int	Account::getNbWithdrawals( void ) { return Account::_totalNbWithdrawals; }
 
 void	Account::displayAccountsInfos( void )
 {
@@ -38,8 +38,8 @@ Account::Account(  int initial_deposit )
 	std::cout	<< "index:" << this->_accountIndex << ";"
 				<< "amount:" << checkAmount() << ";"
 				<< "created" << std::endl;
-	_totalAmount += this->_amount;
-	_nbAccounts++;
+	Account::_totalAmount += this->_amount;
+	Account::_nbAccounts++;
 }
 
 Account::~Account( void )
@@ -57,8 +57,8 @@ void	Account::makeDeposit( int deposit )
 	int	p_amount = this->_amount;
 	this->_amount += deposit;
 	this->_nbDeposits++;
-	_totalNbDeposits++;
-	_totalAmount += deposit;
+	Account::_totalNbDeposits++;
+	Account::_totalAmount += deposit;
 	std::cout	<< "index:" << this->_accountIndex << ";"
 				<< "p_amount:" << p_amount << ";"
 				<< "deposit:" << deposit << ";"
