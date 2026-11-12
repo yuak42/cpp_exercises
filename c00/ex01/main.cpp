@@ -12,7 +12,8 @@ int	main()
 	while (1)
 	{
 		std::cout << "> ";
-		std::getline(std::cin, cmd);
+		if (std::getline(std::cin, cmd) == false)
+			break ;
 		if (cmd == "ADD")
 			cmd_add(&phone_book);
 		else if (cmd == "SEARCH")
