@@ -1,6 +1,6 @@
 NAME = graveyard
 
-MAKEFLAGS = --no-print-directory
+MAKEFLAGS += --no-print-directory
 
 CXX = c++
 CXXFLAGS = -std=c++98 -Wall -Wextra -Werror
