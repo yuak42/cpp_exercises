@@ -2,14 +2,17 @@
 
 #include "Zombie.hpp"
 
-void	Zombie::announce( void ) const
+void	Zombie::announce( void )	
 {
 	std::cout << this->_name << ": BraiiiiiiinnnzzzZ..." << std::endl;
 }
 
-Zombie( std::string name )
+Zombie::Zombie( std::string name )
 {
-
+	this->_name = name;
 }
 
-~Zombie()
+Zombie::~Zombie()
+{
+	std::cout << this->_name << " is dead now!" << std::endl;
+}
