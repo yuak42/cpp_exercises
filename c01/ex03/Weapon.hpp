@@ -8,7 +8,6 @@ class Weapon
 	public:
 		std::string&	getType();
 		void			setType(std::string newType);
-
 };
 
 #endif
