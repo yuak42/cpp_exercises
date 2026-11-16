@@ -2,6 +2,7 @@
 #include <string>
 
 #include "HumanB.hpp"
+#include "Weapon.hpp"
 
 HumanB::HumanB( std::string name ) { this->name = name; }
 
