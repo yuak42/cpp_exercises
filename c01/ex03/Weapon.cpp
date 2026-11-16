@@ -1,5 +1,7 @@
 #include "Weapon.hpp"
 
-std::string&	getType() { return this->type; }
+Weapon::Weapon( std::string type ) { this->type = type; }
 
-void			setType(std::string newType) { this->type = newType; }
+std::string&	Weapon::getType() { return this->type; }
+
+void			Weapon::setType( std::string newType ) { this->type = newType; }
