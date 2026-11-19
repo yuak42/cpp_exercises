@@ -5,7 +5,7 @@ MAKEFLAGS = --no-print-directory
 CXX = c++
 CXXFLAGS = -std=c++98 -Wall -Wextra -Werror
 
-SRC = main.cpp
+SRC = main.cpp replace.cpp
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)

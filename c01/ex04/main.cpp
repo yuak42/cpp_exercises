@@ -1,6 +1,8 @@
 #include <fstream>
 #include <iostream>
 
+void	replace(std::string line, std::string s1, std::string s2);
+
 int	main(int ac, char **av)
 {
 	if (ac != 4)
@@ -19,6 +21,8 @@ int	main(int ac, char **av)
 	std::string	line;
 	while (	std::getline(file, line) )
 	{
+		replace(line, av[2], av[3]);
+		// put to outfile later
 		std::cout << line << std::endl;
 	}
 	return 0;
