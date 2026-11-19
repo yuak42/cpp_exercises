@@ -1,7 +1,7 @@
 #include <fstream>
 #include <iostream>
 
-void	replace(std::string line, std::string s1, std::string s2);
+void	replace(std::string& line, std::string s1, std::string s2);
 
 int	main(int ac, char **av)
 {
