@@ -18,12 +18,12 @@ int	main(int ac, char **av)
 		return 1;
 	}
 
-	std::string	line;
+	std::ofstream	file_replace(filename.append(".replace").c_str());
+	std::string		line;
 	while (	std::getline(file, line) )
 	{
 		replace(line, av[2], av[3]);
-		// put to outfile later
-		std::cout << line << std::endl;
+		file_replace << line << std::endl;
 	}
 	return 0;
 }
