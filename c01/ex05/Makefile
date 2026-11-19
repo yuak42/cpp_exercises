@@ -1,0 +1,30 @@
+NAME = harl
+
+MAKEFLAGS += --no-print-directory
+
+CXX = c++
+CXXFLAGS = -std=c++98 -Wall -Wextra -Werror
+
+SRC = main.cpp Harl.cpp
+OBJ = $(SRC:.o=.cpp)
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CXX) $(OBJ) -o $(NAME)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ)
+
+fclean:
+	$(MAKE) clean
+	rm -f $(NAME)
+
+re:
+	$(MAKE) fclean
+	$(MAKE) all
+
+.PHONY: all clean fclean re
