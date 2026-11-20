@@ -9,7 +9,7 @@ int	main()
 
 	std::cout << "str address: " << &str << std::endl;
 	std::cout << "stringPTR holds " << stringPTR << std::endl;
-	std::cout << "stringREF holds " << stringREF << std::endl;
+	std::cout << "stringREF holds " << &stringREF << std::endl;
 
 	std::cout << "str value: " << str << std::endl;
 	std::cout << "stringPTR points to " << *stringPTR << std::endl;
