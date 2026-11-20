@@ -1,0 +1,32 @@
+NAME = harlFilter
+
+MAKEFLAGS += --no-print-directory
+
+CXX = c++
+CXXFLAGS = -std=c++98 -Wall -Wextra -Werror -Wno-implicit-fallthrough
+
+SRC = main.cpp Harl.cpp
+OBJ = $(SRC:.cpp=.o)
+
+HEADERS = Harl.hpp
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CXX) $(OBJ) -o $(NAME)
+
+%.o: %.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ)
+
+fclean:
+	$(MAKE) clean
+	rm -f $(NAME)
+
+re:
+	$(MAKE) fclean
+	$(MAKE) all
+
+.PHONY: all clean fclean re
