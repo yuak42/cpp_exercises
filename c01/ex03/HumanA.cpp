@@ -4,13 +4,9 @@
 #include "HumanA.hpp"
 #include "Weapon.hpp"
 
-HumanA::HumanA( std::string name, Weapon& weapon )
-{
-	this->name = name;
-	this->weapon = weapon;
-}
+HumanA::HumanA( std::string name, Weapon& weapon ) : _name(name), _weapon(weapon) {}
 
 void	HumanA::attack()
 {
-	std::cout << this->name << " attacks with their " << this->weapon.getType() << std::endl;
+	std::cout << _name << " attacks with their " << _weapon.getType() << std::endl;
 }

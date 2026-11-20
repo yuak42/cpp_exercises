@@ -4,14 +4,14 @@
 #include "HumanB.hpp"
 #include "Weapon.hpp"
 
-HumanB::HumanB( std::string name ) { this->name = name; }
+HumanB::HumanB( std::string name ) : _name(name), _weapon(NULL) {}
 
 void	HumanB::attack()
 {
-	std::cout << this->name << " attacks with their " << this->weapon.getType() << std::endl;
+	std::cout << _name << " attacks with their " << _weapon->getType() << std::endl;
 }
 
 void	HumanB::setWeapon( Weapon& weapon )
 {
-	this->weapon = weapon;
+	_weapon = &weapon;
 }

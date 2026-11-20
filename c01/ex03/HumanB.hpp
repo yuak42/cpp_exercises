@@ -8,8 +8,8 @@
 class HumanB
 {
 	private:
-		Weapon		weapon;
-		std::string	name;
+		std::string	_name;
+		Weapon		*_weapon;
 	public:
 		HumanB( std::string name );
 		void	attack();
