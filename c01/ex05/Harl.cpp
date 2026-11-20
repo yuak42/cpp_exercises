@@ -3,6 +3,14 @@
 
 #include "Harl.hpp"
 
+Harl::Harl()
+{
+	_func_ptrs[0] = &Harl::info;
+	_func_ptrs[1] = &Harl::warning;
+	_func_ptrs[2] = &Harl::error;
+	_func_ptrs[3] = &Harl::debug;
+}
+
 void	Harl::debug( void )
 {
 	std::cout << GREEN << "I love having extra bacon for my 7XL-double-cheese-triple-pickle-special-ketchup burger. I really do!" << RESET << std::endl;
@@ -25,9 +33,8 @@ void	Harl::error( void )
 
 void	Harl::complain( std::string level )
 {
-	(void) level;
 	char	c = static_cast<int>(level[4]);
 	int 	hash_index = c % 4;
 
-	std::cout << level << ": " << hash_index << std::endl;
+	(this->*_func_ptrs[hash_index])();
 }
