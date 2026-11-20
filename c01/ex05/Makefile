@@ -8,12 +8,14 @@ CXXFLAGS = -std=c++98 -Wall -Wextra -Werror
 SRC = main.cpp Harl.cpp
 OBJ = $(SRC:.cpp=.o)
 
+HEADERS = Harl.hpp
+
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CXX) $(OBJ) -o $(NAME)
 
-%.o: %.cpp
+%.o: %.cpp $(HEADERS)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
