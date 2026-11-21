@@ -14,7 +14,7 @@ int	main(int ac, char **av)
 	std::ifstream	file(filename.c_str());
 	if (!file.good())
 	{
-		std::cerr << "Error: There is no file called '" << filename << "'" << std::endl;
+		std::cerr << "Error: Something wrong with the file '" << filename << "'" << std::endl;
 		return 1;
 	}
 
