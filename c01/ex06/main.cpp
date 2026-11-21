@@ -10,9 +10,25 @@ int	main(int ac, char **av)
 		return 1;
 	}
 
+	std::string	arg = av[1]; 
+	std::string levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
+	
+	int	i = 0;
+	for ( ; i < 4 ; i++ )
+	{
+		if (arg == levels[i])
+			break;
+	}
+
+	char c;
+	if (i == 4)
+		c = 'X';
+	else
+		c = arg[0];
+
 	Harl	harl;
 
-	switch (av[1][0])
+	switch (c)
 	{
 		case 'D':
 			std::cout << "[ DEBUG ]" << std::endl;
