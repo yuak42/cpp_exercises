@@ -1,19 +1,32 @@
 #ifndef FIXED_HPP
 #define FIXED_HPP
 
+#include <iostream>
+
 class Fixed
 {
 	private:
 		int					_value;
 		static const int	_binaryPosition = 8;
 	public:
+		// Orthodox Canonical Form
 		Fixed();
 		Fixed(Fixed& other);
 		Fixed &operator=(const Fixed& other);
 		~Fixed();
 
+		// Additional Constructors
+		Fixed(const int value);
+		Fixed(const float value);
+
+		// Public member functions
 		int getRawBits( void ) const;
 		void setRawBits( int const raw );
+		float	toFloat( void ) const;
+		int		toInt( void ) const;
+
+		// Operator Overloading
+		std::ostream& operator<<(std::ostream& out, const Fixed& fixed);
 };
 
 
