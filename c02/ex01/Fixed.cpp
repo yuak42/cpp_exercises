@@ -18,12 +18,9 @@ Fixed& Fixed::operator=(const Fixed& other)
 Fixed::~Fixed() { std::cout << "Destructor called" << std::endl; }
 
 // Additional Constructors
-Fixed::Fixed(const int value) : _value(value) {}
+Fixed::Fixed(const int value) : _value(roundf(value * (1 << _fractionalBits))) {}
 
-Fixed::Fixed(const float value)
-{
-	_value = roundf(value * (1 << _fractionalBits));
-}
+Fixed::Fixed(const float value) : _value(roundf(value * (1 << _fractionalBits))) {}
 
 // Public member functions
 int Fixed::getRawBits( void ) const
