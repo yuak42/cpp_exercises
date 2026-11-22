@@ -12,7 +12,7 @@ class Fixed
 		// Orthodox Canonical Form
 		Fixed();
 		Fixed(const Fixed& other);
-		Fixed &operator=(const Fixed& other);
+		Fixed& operator=(const Fixed& other);
 		~Fixed();
 
 		// Additional Constructors
