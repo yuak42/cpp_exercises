@@ -1,12 +1,12 @@
 #include <iostream>
+#include <cmath>
 
 #include "Fixed.hpp"
-
 
 // Orthodox Canonical Form
 Fixed::Fixed() : _value(0) { std::cout << "Default constructor called" << std::endl; }
 
-Fixed::Fixed(Fixed& other) : _value(other._value) { std::cout << "Copy constructor called" << std::endl; }
+Fixed::Fixed(const Fixed& other) : _value(other._value) { std::cout << "Copy constructor called" << std::endl; }
 
 Fixed& Fixed::operator=(const Fixed& other)
 {
@@ -15,17 +15,14 @@ Fixed& Fixed::operator=(const Fixed& other)
 	return *this;
 }
 
-Fixed::~Fixed()
-{
-	std::cout << "Destructor called" << std::endl;
-}
+Fixed::~Fixed() { std::cout << "Destructor called" << std::endl; }
 
 // Additional Constructors
 Fixed::Fixed(const int value) : _value(value) {}
 
 Fixed::Fixed(const float value)
 {
-
+	_value = roundf(value * (1 << _fractionalBits));
 }
 
 // Public member functions
@@ -40,18 +37,21 @@ void Fixed::setRawBits( int const raw )
 	_value = raw;
 }
 
-float	toFloat( void ) const
+float	Fixed::toFloat( void ) const
 {
-
+	float ret = static_cast<float>(_value) / (1 << _fractionalBits);
+	return ret;
 }
 
-int		toInt( void ) const
+int		Fixed::toInt( void ) const
 {
-
+	int	ret = _value / (1 << _fractionalBits);
+	return ret;
 }
 
 // Operator Overloading
 std::ostream& operator<<(std::ostream& out, const Fixed& fixed)
 {
-
+	out << fixed.toFloat();
+	return out;
 }

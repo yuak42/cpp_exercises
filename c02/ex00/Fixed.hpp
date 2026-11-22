@@ -7,10 +7,10 @@ class Fixed
 {
 	private:
 		int					_value;
-		static const int	_binaryPosition = 8;
+		static const int	_fractionalBits = 8;
 	public:
 		Fixed();
-		Fixed(Fixed& other);
+		Fixed(const Fixed& other);
 		Fixed &operator=(const Fixed& other);
 		~Fixed();
 

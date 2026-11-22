@@ -7,11 +7,11 @@ class Fixed
 {
 	private:
 		int					_value;
-		static const int	_binaryPosition = 8;
+		static const int	_fractionalBits = 8;
 	public:
 		// Orthodox Canonical Form
 		Fixed();
-		Fixed(Fixed& other);
+		Fixed(const Fixed& other);
 		Fixed &operator=(const Fixed& other);
 		~Fixed();
 
@@ -25,9 +25,10 @@ class Fixed
 		float	toFloat( void ) const;
 		int		toInt( void ) const;
 
-		// Operator Overloading
-		std::ostream& operator<<(std::ostream& out, const Fixed& fixed);
 };
+
+// Operator Overloading
+std::ostream& operator<<(std::ostream& out, const Fixed& fixed);
 
 
 #endif
