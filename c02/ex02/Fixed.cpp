@@ -1,0 +1,105 @@
+#include <iostream>
+#include <cmath>
+
+#include "Fixed.hpp"
+
+// Orthodox Canonical Form
+Fixed::Fixed() : _value(0) { }
+
+Fixed::Fixed(const Fixed& other) : _value(other._value) { }
+
+Fixed& Fixed::operator=(const Fixed& other)
+{
+	_value = other._value;
+	return *this;
+}
+
+Fixed::~Fixed() { }
+
+// Additional Constructors
+Fixed::Fixed(const int value) : _value(roundf(value * (1 << _fractionalBits))) {}
+
+Fixed::Fixed(const float value) : _value(roundf(value * (1 << _fractionalBits))) {}
+
+// Public member functions
+int Fixed::getRawBits( void ) const
+{
+	return _value;
+}
+
+void Fixed::setRawBits( int const raw )
+{
+	_value = raw;
+}
+
+float	Fixed::toFloat( void ) const
+{
+	float ret = static_cast<float>(_value) / (1 << _fractionalBits);
+	return ret;
+}
+
+int		Fixed::toInt( void ) const
+{
+	int	ret = _value / (1 << _fractionalBits);
+	return ret;
+}
+
+// Operator Overloading
+std::ostream& operator<<(std::ostream& out, const Fixed& fixed)
+{
+	out << fixed.toFloat();
+	return out;
+}
+
+// Comparison Operators
+bool	Fixed::operator<(const Fixed& other) const
+{
+	return _value < other._value;
+}
+
+bool	Fixed::operator>(const Fixed& other) const
+{
+	return _value > other._value;
+}
+
+bool	Fixed::operator<=(const Fixed& other) const
+{
+	return _value <= other._value;
+}
+
+bool	Fixed::operator>=(const Fixed& other) const
+{
+	return _value >= other._value;
+}
+
+bool	Fixed::operator==(const Fixed& other) const
+{
+	return _value == other._value;
+}
+
+bool	Fixed::operator!=(const Fixed& other) const
+{
+	return _value != other._value;
+}
+
+// + * - / operators
+
+Fixed	Fixed::operator+(const Fixed& other) const
+{
+	return Fixed(_value + other._value);
+}
+
+Fixed	Fixed::operator*(const Fixed& other) const
+{
+	return Fixed(_value * other._value);
+}
+
+Fixed	Fixed::operator-(const Fixed& other) const
+{
+	return Fixed(_value - other._value);
+}
+
+Fixed	Fixed::operator/(const Fixed& other) const
+{
+	return Fixed(_value / other._value);
+}
