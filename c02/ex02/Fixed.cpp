@@ -91,7 +91,9 @@ Fixed	Fixed::operator+(const Fixed& other) const
 
 Fixed	Fixed::operator*(const Fixed& other) const
 {
-	return Fixed(_value * other._value);
+	Fixed ret;
+	ret.setRawBits((_value * other._value) / (1 << _fractionalBits));
+	return ret;
 }
 
 Fixed	Fixed::operator-(const Fixed& other) const
@@ -101,5 +103,11 @@ Fixed	Fixed::operator-(const Fixed& other) const
 
 Fixed	Fixed::operator/(const Fixed& other) const
 {
-	return Fixed(_value / other._value);
+	if (other._value == 0)
+		throw std::runtime_error("Something went wrong");
+	Fixed ret;
+	ret.setRawBits((_value * other._value) * (1 << _fractionalBits));
+	return ret;
 }
+
+// post pre increment decrement operators
