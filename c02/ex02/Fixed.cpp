@@ -110,4 +110,32 @@ Fixed	Fixed::operator/(const Fixed& other) const
 	return ret;
 }
 
-// post pre increment decrement operators
+// prefix
+Fixed&	Fixed::operator++()
+{
+	this->_value += 1;
+	return *this;
+}
+
+Fixed&	Fixed::operator--()
+{
+	this->_value -= 1;
+	return *this;
+}
+
+// postfix
+Fixed	Fixed::operator++(int)
+{
+	Fixed ret(*this);
+
+	this->_value += 1;
+	return ret;
+}
+
+Fixed	Fixed::operator--(int)
+{
+	Fixed ret(*this);
+	
+	this->_value -= 1;
+	return ret;
+}

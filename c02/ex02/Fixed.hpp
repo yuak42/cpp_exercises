@@ -32,11 +32,18 @@ class Fixed
 		bool	operator==(const Fixed& other) const;
 		bool	operator!=(const Fixed& other) const;
 
-
 		Fixed	operator+(const Fixed& other) const;	
 		Fixed	operator*(const Fixed& other) const;
 		Fixed	operator-(const Fixed& other) const;
 		Fixed	operator/(const Fixed& other) const;
+
+		// prefix
+		Fixed&	operator++();
+		Fixed&	operator--();
+		
+		// postfix
+		Fixed	operator++(int);
+		Fixed	operator--(int);
 };
 
 // Operator Overloading
