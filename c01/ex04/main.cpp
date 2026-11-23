@@ -11,19 +11,27 @@ int	main(int ac, char **av)
 		return 1;
 	}
 	std::string		filename = av[1];
-	std::ifstream	file(filename.c_str());
-	if (!file.good())
+	std::ifstream	file_in(filename.c_str());
+	if (!file_in.good())
 	{
 		std::cerr << "Error: Something wrong with the file '" << filename << "'" << std::endl;
 		return 1;
 	}
 
-	std::ofstream	file_replace(filename.append(".replace").c_str());
-	std::string		line;
-	while (	std::getline(file, line) )
+	std::ofstream	file_out(filename.append(".replace").c_str());
+	if (!file_out.good())
 	{
-		replace(line, av[2], av[3]);
-		file_replace << line << std::endl;
+		std::cerr << "Error: Output file couldn't be opened" << std::endl;
+		return 1;	
 	}
+
+	std::string		line;
+	std::string		content;
+	while (	std::getline(file_in, line) )
+	{
+		content += line + "\n";
+	}
+	replace(content, av[2], av[3]);
+	file_out << content;
 	return 0;
 }
