@@ -21,6 +21,7 @@ int	main(int ac, char **av)
 	std::ofstream	file_out(filename.append(".replace").c_str());
 	if (!file_out.good())
 	{
+		file_in.close();
 		std::cerr << "Error: Output file couldn't be opened" << std::endl;
 		return 1;	
 	}
@@ -31,7 +32,9 @@ int	main(int ac, char **av)
 	{
 		content += line + "\n";
 	}
+	file_in.close()
 	replace(content, av[2], av[3]);
 	file_out << content;
+	file_out.close()
 	return 0;
 }
