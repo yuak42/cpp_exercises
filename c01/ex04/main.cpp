@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>
+#include <string>
 
 void	replace(std::string& line, std::string s1, std::string s2);
 
@@ -30,11 +31,13 @@ int	main(int ac, char **av)
 	std::string		content;
 	while (	std::getline(file_in, line) )
 	{
-		content += line + "\n";
+		content += line;
+		if (!file_in.eof())
+			content += "\n";
 	}
-	file_in.close()
+	file_in.close();
 	replace(content, av[2], av[3]);
 	file_out << content;
-	file_out.close()
+	file_out.close();
 	return 0;
 }

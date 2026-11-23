@@ -14,5 +14,4 @@ void	replace(std::string& line, std::string s1, std::string s2)
 		line.insert(pos, s2);
 		pos += s2.length();
 	}
-	(void) s2;
 }
