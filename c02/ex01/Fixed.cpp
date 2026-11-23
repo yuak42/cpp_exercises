@@ -4,26 +4,30 @@
 #include "Fixed.hpp"
 
 // Orthodox Canonical Form
-Fixed::Fixed() : _value(0) { std::cout << "Default constructor called" << std::endl; }
+Fixed::Fixed() : _rawBits(0) { std::cout << "Default constructor called" << std::endl; }
 
-Fixed::Fixed(const Fixed& other) : _value(other._value) { std::cout << "Copy constructor called" << std::endl; }
+Fixed::Fixed(const Fixed& other)
+{
+	std::cout << "Copy constructor called" << std::endl;
+	*this = other;
+}
 
 Fixed& Fixed::operator=(const Fixed& other)
 {
 	std::cout << "Copy assignment operator called" << std::endl;
-	_value = other._value;
+	_rawBits = other.getRawBits();
 	return *this;
 }
 
 Fixed::~Fixed() { std::cout << "Destructor called" << std::endl; }
 
 // Additional Constructors
-Fixed::Fixed(const int value) : _value(roundf(value * (1 << _fractionalBits)))
+Fixed::Fixed(const int value) : _rawBits(roundf(value * (1 << _fractionalBits)))
 {
 	std::cout << "Int constructor called" << std::endl;
 }
 
-Fixed::Fixed(const float value) : _value(roundf(value * (1 << _fractionalBits)))
+Fixed::Fixed(const float value) : _rawBits(roundf(value * (1 << _fractionalBits)))
 {
 	std::cout << "Float constructor called" << std::endl;
 }
@@ -31,24 +35,23 @@ Fixed::Fixed(const float value) : _value(roundf(value * (1 << _fractionalBits)))
 // Public member functions
 int Fixed::getRawBits( void ) const
 {
-	std::cout << "getRawBits member function called" << std::endl;
-	return _value;
+	return _rawBits;
 }
 
 void Fixed::setRawBits( int const raw )
 {
-	_value = raw;
+	_rawBits = raw;
 }
 
 float	Fixed::toFloat( void ) const
 {
-	float ret = static_cast<float>(_value) / (1 << _fractionalBits);
+	float ret = static_cast<float>(_rawBits) / (1 << _fractionalBits);
 	return ret;
 }
 
 int		Fixed::toInt( void ) const
 {
-	int	ret = _value / (1 << _fractionalBits);
+	int	ret = _rawBits / (1 << _fractionalBits);
 	return ret;
 }
 
