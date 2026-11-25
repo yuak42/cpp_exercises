@@ -1,6 +1,8 @@
 #ifndef CLAP_TRAP_HPP
 #define CLAP_TRAP_HPP
 
+#include <string>
+
 class ClapTrap
 {
 	private:
@@ -24,6 +26,7 @@ class ClapTrap
 		void beRepaired(unsigned int amount);
 		bool isDead();
 		bool haveEnergy();
+		void printStatus( void );
 };
 
 #endif
