@@ -41,7 +41,7 @@ void ClapTrap::attack(const std::string& target)
 	if (isDead() || !haveEnergy())
 		return ;
 	_energyPoints--;
-	std::cout << "ClapTrap " << _name << " attacks " << target << ", causing " << _attackDamage << "points of damage!" << std::endl;
+	std::cout << "ClapTrap " << _name << " attacks " << target << ", causing " << _attackDamage << " points of damage!" << std::endl;
 }
 
 void ClapTrap::takeDamage(unsigned int amount)
@@ -60,9 +60,20 @@ void ClapTrap::beRepaired(unsigned int amount)
 		return ;
 	_hitPoints += amount;
 	_energyPoints--;
-	std::cout << "ClapTrap "  << _name << " is repaired!" << std::endl;
+	std::cout << "ClapTrap "  << _name << " is repaired! (+" << amount << " HP)" << std::endl;
 }
 
+void ClapTrap::printStatus( void )
+{
+	std::cout << std::endl << "============ Status Message ============" << std::endl;
+	std::cout << std::setw(10) << "Name: "  << _name << std::endl;
+	std::cout << std::setw(10) << "HP: " << _hitPoints << std::endl;
+	std::cout << std::setw(10) << "Energy: " << _energyPoints << std::endl;
+	std::cout << std::setw(10) << "Attack: " << _attackDamage << std::endl;
+	std::cout << std::endl;
+}
+
+// Private Member Functions
 bool ClapTrap::isDead()
 {
 	if (_hitPoints == 0)
@@ -81,14 +92,4 @@ bool ClapTrap::haveEnergy()
 		return false;
 	}
 	return true;
-}
-
-void ClapTrap::printStatus( void )
-{
-	std::cout << std::endl << "============ Status Message ============" << std::endl;
-	std::cout << std::setw(10) << "Name: "  << _name << std::endl;
-	std::cout << std::setw(10) << "HP: " << _hitPoints << std::endl;
-	std::cout << std::setw(10) << "Energy: " << _energyPoints << std::endl;
-	std::cout << std::setw(10) << "Attack: " << _attackDamage << std::endl;
-	std::cout << std::endl;
 }
