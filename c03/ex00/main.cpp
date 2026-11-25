@@ -36,5 +36,15 @@ int	main()
 
 	Bob.printStatus();
 
+	std::cout << "[ Test: No hit points - No attack ]" << std::endl;
+
+	Bob.takeDamage(14);
+
+	Bob.attack("John");
+
+	std::cout << "[ Test: No hit points - No repair ]" << std::endl;
+
+	Bob.beRepaired(5);
+
 	return 0;
 }
