@@ -15,6 +15,6 @@ class ScavTrap : public ClapTrap
 
 		// Public member functions
 		void guardGate();
-}
+};
 
 #endif

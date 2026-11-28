@@ -4,19 +4,30 @@
 #include "ScavTrap.hpp"
 
 // Orthodox Canonical Form
-ScavTrap::ScavTrap() _name("Default"), _hitPoints(100), _energyPoints(50), _attackDamage(20)
+ScavTrap::ScavTrap() : ClapTrap()
 {
+	_hitPoints = 100;
+	_energyPoints = 50;
+	_attackDamage = 20;
 	std::cout << "Default Constructor: ScavTrap " << _name << " is constructed." << std::endl; 
 }
 
-ScavTrap::ScavTrap(const ScavTrap& other)
+ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other._name)
 {
-
+	_hitPoints = 100;
+	_energyPoints = 50;
+	_attackDamage = 20;
+	std::cout << "Copy Constructor: ScavTrap " << _name << " is constructed." << std::endl; 
 }
 
 ScavTrap& ScavTrap::operator=(const ScavTrap& other)
 {
-	 
+	this->_name = other._name;
+	_hitPoints = 100;
+	_energyPoints = 50;
+	_attackDamage = 20;
+	std::cout << "Copy Assignment Operator: ScavTrap " << _name << " is constructed." << std::endl; 
+	return *this;
 }
 
 ScavTrap::~ScavTrap()
@@ -25,13 +36,16 @@ ScavTrap::~ScavTrap()
 }
 
 // Other Constructor
-ScavTrap::ScavTrap(std::string name) : _name(name), _hitPoints(100), _energyPoints(50), _attackDamage(20)
+ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
 {
+	_hitPoints = 100;
+	_energyPoints = 50;
+	_attackDamage = 20;
 	std::cout << "Constructor: ScavTrap " << _name << " is constructed." << std::endl; 
 }
 
 // Public member functions
-void guardGate()
+void ScavTrap::guardGate()
 {
 	std::cout << "ScavTrap " << _name << " is now in Gate Keeper mode." << std::endl;
 }
