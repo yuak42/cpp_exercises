@@ -3,7 +3,18 @@
 
 class ScavTrap : public ClapTrap
 {
-	
+	public:
+		// Orthodox Canonical Form
+		ScavTrap();
+		ScavTrap(const ScavTrap& other);
+		ScavTrap& operator=(const ScavTrap& other);
+		~ScavTrap();
+
+		// Other Constructor
+		ScavTrap(std::string name);
+
+		// Public member functions
+		void guardGate();
 }
 
 #endif
