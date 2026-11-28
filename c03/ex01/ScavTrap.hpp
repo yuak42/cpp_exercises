@@ -1,6 +1,8 @@
 #ifndef SCAV_TRAP_HPP
 #define SCAV_TRAP_HPP
 
+#include "ClapTrap.hpp"
+
 class ScavTrap : public ClapTrap
 {
 	public:
@@ -14,6 +16,7 @@ class ScavTrap : public ClapTrap
 		ScavTrap(std::string name);
 
 		// Public member functions
+		void attack(const std::string& target);
 		void guardGate();
 };
 

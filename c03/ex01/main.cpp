@@ -1,25 +1,19 @@
 #include <iostream>
 
-#include "ClapTrap.hpp"
+#include "ScavTrap.hpp"
 
 int	main()
 {
-	ClapTrap Bob("Bob");
+	ScavTrap Bob("Bob");
 
 	Bob.printStatus();
 
 	Bob.attack("John");
-	Bob.takeDamage(3);
-
 	Bob.printStatus();
-
-	Bob.beRepaired(7);
 	
-	Bob.printStatus();
-
 	std::cout << "[ Test: No energy - No attack ]" << std::endl;
 
-	for (int i = 0 ; i < 8 ; ++i)
+	for (int i = 0 ; i < 49 ; ++i)
 		Bob.attack("John");
 
 	Bob.printStatus();
@@ -29,22 +23,6 @@ int	main()
 	Bob.attack("John");
 
 	Bob.printStatus();
-
-	std::cout << "[ Test: No energy - No repair ]" << std::endl;
-
-	Bob.beRepaired(5);
-
-	Bob.printStatus();
-
-	std::cout << "[ Test: No hit points - No attack ]" << std::endl;
-
-	Bob.takeDamage(14);
-
-	Bob.attack("John");
-
-	std::cout << "[ Test: No hit points - No repair ]" << std::endl;
-
-	Bob.beRepaired(5);
 
 	return 0;
 }

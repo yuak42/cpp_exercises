@@ -45,6 +45,14 @@ ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
 }
 
 // Public member functions
+void ScavTrap::attack(const std::string& target)
+{
+	if (isDead() || !haveEnergy())
+		return ;
+	_energyPoints--;
+	std::cout << "ScavTrap " << _name << " attacks " << target << ", causing " << _attackDamage << " points of damage!" << std::endl;
+}
+
 void ScavTrap::guardGate()
 {
 	std::cout << "ScavTrap " << _name << " is now in Gate Keeper mode." << std::endl;
