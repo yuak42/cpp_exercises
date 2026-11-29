@@ -22,11 +22,17 @@ ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other)
 
 ScavTrap& ScavTrap::operator=(const ScavTrap& other)
 {
+	if (this == &other)
+	{
+		std::cout << "Copy Assignment Operator: ScavTrap " << _name << " was same object with argument passed, so it is not assigned." << std::endl;
+		return *this;
+	}
+	std::cout << "Copy Assignment Operator: ScavTrap " << _name << " will be assigned." << std::endl;
 	this->_name = other._name;
 	_hitPoints = 100;
 	_energyPoints = 50;
 	_attackDamage = 20;
-	std::cout << "Copy Assignment Operator: ScavTrap " << _name << " is constructed." << std::endl; 
+	std::cout << "Copy Assignment Operator: ScavTrap " << _name << " is assigned." << std::endl;
 	return *this;
 }
 

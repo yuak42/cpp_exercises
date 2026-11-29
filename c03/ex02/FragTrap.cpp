@@ -21,11 +21,17 @@ FragTrap::FragTrap(const FragTrap& other) : ClapTrap(other._name)
 
 FragTrap& FragTrap::operator=(const FragTrap& other)
 {
+	if (this != &other)
+	{
+		std::cout << "Copy Assignment Operator: ScavTrap " << _name << " was same object with argument passed, so it is not assigned." << std::endl;
+		return *this;
+	}
+	std::cout << "Copy assignment operator: FragTrap " << _name << " will be assigned." << std::endl;
 	this->_name = other._name;
 	this->_hitPoints = 100;
 	this->_energyPoints = 100;
 	this->_attackDamage = 30;
-	std::cout << "Copy assignment operator: FragTrap " << _name << " is constructed." << std::endl;
+	std::cout << "Copy assignment operator: FragTrap " << _name << " is assigned." << std::endl;
 	return *this;
 }
 

@@ -18,7 +18,7 @@ ClapTrap& ClapTrap::operator=(const ClapTrap& other)
 {
 	if (this == &other)
 	{
-		std::cout << "Copy Assignment Operator: ClapTrap " << _name << " is assigned." << std::endl;
+		std::cout << "Copy Assignment Operator: ClapTrap " << _name << " was same object with argument passed, so it is not assigned." << std::endl;
 		return *this;
 	}
 	std::cout << "Copy Assignment Operator: ClapTrap " << _name << " will be assigned." << std::endl;
