@@ -12,7 +12,7 @@ ScavTrap::ScavTrap() : ClapTrap()
 	std::cout << "Default Constructor: ScavTrap " << _name << " is constructed." << std::endl; 
 }
 
-ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other._name)
+ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other)
 {
 	_hitPoints = 100;
 	_energyPoints = 50;
