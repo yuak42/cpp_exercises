@@ -46,5 +46,12 @@ int	main()
 
 	Bob.beRepaired(5);
 
+	std::cout << std::endl << "Testing orthodox canonical form works as expected" << std::endl;
+
+	ClapTrap Copy(Bob);
+	ClapTrap Assign;
+
+	Assign = Bob;
+
 	return 0;
 }

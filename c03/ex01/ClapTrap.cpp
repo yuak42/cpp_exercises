@@ -16,11 +16,17 @@ ClapTrap::ClapTrap(const ClapTrap& other) : _name(other._name), _hitPoints(10), 
 
 ClapTrap& ClapTrap::operator=(const ClapTrap& other)
 {
-	this->_name = other._name;
+	if (this == &other)
+	{
+		std::cout << "Copy Assignment Operator: ClapTrap " << _name << " is assigned." << std::endl;
+		return *this;
+	}
+	std::cout << "Copy Assignment Operator: ClapTrap " << _name << " will be assigned." << std::endl;
+	_name = other._name;
 	_hitPoints = 10;
 	_energyPoints = 10;
 	_attackDamage = 0;
-	std::cout << "Copy Assignment Operator: ClapTrap " << _name << " is constructed." << std::endl;
+	std::cout << "Copy Assignment Operator: ClapTrap " << _name << " is assigned." << std::endl;
 	return *this;
 }
 
