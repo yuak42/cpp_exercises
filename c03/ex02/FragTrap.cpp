@@ -23,7 +23,7 @@ FragTrap& FragTrap::operator=(const FragTrap& other)
 {
 	if (this != &other)
 	{
-		std::cout << "Copy Assignment Operator: ScavTrap " << _name << " was same object with argument passed, so it is not assigned." << std::endl;
+		std::cout << "Copy Assignment Operator: FragTrap " << _name << " was same object with argument passed, so it is not assigned." << std::endl;
 		return *this;
 	}
 	std::cout << "Copy assignment operator: FragTrap " << _name << " will be assigned." << std::endl;
