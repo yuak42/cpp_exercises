@@ -14,9 +14,9 @@ ScavTrap::ScavTrap() : ClapTrap()
 
 ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other)
 {
-	_hitPoints = 100;
-	_energyPoints = 50;
-	_attackDamage = 20;
+	_hitPoints = other._hitPoints;
+	_energyPoints = other._energyPoints;
+	_attackDamage = other._attackDamage;
 	std::cout << "Copy Constructor: ScavTrap " << _name << " is constructed." << std::endl; 
 }
 
@@ -28,10 +28,10 @@ ScavTrap& ScavTrap::operator=(const ScavTrap& other)
 		return *this;
 	}
 	std::cout << "Copy Assignment Operator: ScavTrap " << _name << " will be assigned." << std::endl;
-	this->_name = other._name;
-	_hitPoints = 100;
-	_energyPoints = 50;
-	_attackDamage = 20;
+	_name = other._name;
+	_hitPoints = other._hitPoints;
+	_energyPoints = other._energyPoints;
+	_attackDamage = other._attackDamage;
 	std::cout << "Copy Assignment Operator: ScavTrap " << _name << " is assigned." << std::endl;
 	return *this;
 }

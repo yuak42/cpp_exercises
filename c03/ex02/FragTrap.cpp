@@ -13,24 +13,24 @@ FragTrap::FragTrap() : ClapTrap("Default")
 
 FragTrap::FragTrap(const FragTrap& other) : ClapTrap(other._name)
 {
-	this->_hitPoints = 100;
-	this->_energyPoints = 100;
-	this->_attackDamage = 30;
+	_hitPoints = other._hitPoints;
+	_energyPoints = other._energyPoints;
+	_attackDamage = other._attackDamage;
 	std::cout << "Copy constructor: FragTrap " << _name << " is constructed." << std::endl;
 }
 
 FragTrap& FragTrap::operator=(const FragTrap& other)
 {
-	if (this != &other)
+	if (this == &other)
 	{
 		std::cout << "Copy Assignment Operator: FragTrap " << _name << " was same object with argument passed, so it is not assigned." << std::endl;
 		return *this;
 	}
 	std::cout << "Copy assignment operator: FragTrap " << _name << " will be assigned." << std::endl;
-	this->_name = other._name;
-	this->_hitPoints = 100;
-	this->_energyPoints = 100;
-	this->_attackDamage = 30;
+	_name = other._name;
+	_hitPoints = other._hitPoints;
+	_energyPoints = other._energyPoints;
+	_attackDamage = other._attackDamage;
 	std::cout << "Copy assignment operator: FragTrap " << _name << " is assigned." << std::endl;
 	return *this;
 }

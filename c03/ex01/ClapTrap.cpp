@@ -9,7 +9,7 @@ ClapTrap::ClapTrap() : _name("Default"), _hitPoints(10), _energyPoints(10), _att
 	std::cout << "Default Constructor: ClapTrap " << _name << " is constructed." << std::endl;
 }
 
-ClapTrap::ClapTrap(const ClapTrap& other) : _name(other._name), _hitPoints(10), _energyPoints(10), _attackDamage(0)
+ClapTrap::ClapTrap(const ClapTrap& other) : _name(other._name), _hitPoints(other._hitPoints), _energyPoints(other._energyPoints), _attackDamage(other._attackDamage)
 {
 	std::cout << "Copy Constructor: ClapTrap " << _name << " is constructed." << std::endl;
 }
@@ -23,9 +23,9 @@ ClapTrap& ClapTrap::operator=(const ClapTrap& other)
 	}
 	std::cout << "Copy Assignment Operator: ClapTrap " << _name << " will be assigned." << std::endl;
 	_name = other._name;
-	_hitPoints = 10;
-	_energyPoints = 10;
-	_attackDamage = 0;
+	_hitPoints = other._hitPoints;
+	_energyPoints = other._energyPoints;
+	_attackDamage = other._attackDamage;
 	std::cout << "Copy Assignment Operator: ClapTrap " << _name << " is assigned." << std::endl;
 	return *this;
 }

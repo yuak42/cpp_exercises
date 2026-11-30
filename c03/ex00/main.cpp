@@ -40,6 +40,8 @@ int	main()
 
 	Bob.takeDamage(14);
 
+	Bob.printStatus();
+
 	Bob.attack("John");
 
 	std::cout << "[ Test: No hit points - No repair ]" << std::endl;
@@ -52,6 +54,8 @@ int	main()
 	ClapTrap Assign;
 
 	Assign = Bob;
+
+	Assign.printStatus();
 
 	return 0;
 }

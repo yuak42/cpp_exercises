@@ -13,5 +13,12 @@ int	main()
 
 	Bob.highFivesGuys();
 
+	FragTrap copy(Bob);
+	FragTrap a;
+
+	a = copy;
+
+	a.printStatus();
+
 	return 0;
 }
