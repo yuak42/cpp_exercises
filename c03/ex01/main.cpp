@@ -13,5 +13,7 @@ int	main()
 	Bob.attack("John");
 	Bob.printStatus();
 
+	Bob.guardGate();
+
 	return 0;
 }
