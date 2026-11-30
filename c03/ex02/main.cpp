@@ -11,5 +11,7 @@ int	main()
 	Bob.attack("John");
 	Bob.printStatus();	
 
+	Bob.highFivesGuys();
+
 	return 0;
 }
