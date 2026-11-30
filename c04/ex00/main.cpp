@@ -4,6 +4,9 @@
 #include "Cat.hpp"
 #include "Dog.hpp"
 
+#include "WrongAnimal.hpp"
+#include "WrongCat.hpp"
+
 int main()
 {
 	const Animal* meta = new Animal();
@@ -16,9 +19,22 @@ int main()
 	j->makeSound();
 	meta->makeSound();
 	
-	delete meta;
-	delete i;
 	delete j;
+	delete i;
+	delete meta;
+
+	std::cout << std::endl << "Test: Wrong implementation test:" << std::endl << std::endl; 
+
+	const WrongAnimal* a = new WrongAnimal();
+	const WrongCat* b = new WrongCat();
+
+	std::cout << a->getType() << " " << std::endl;
+	std::cout << b->getType() << " " << std::endl;
+	a->makeSound(); //will output the cat sound!
+	b->makeSound();
+
+	delete b;
+	delete a;
 
 	return 0;
 }
