@@ -13,8 +13,8 @@ int main()
 	const Animal* j = new Dog();
 	const Animal* i = new Cat();
 	
-	std::cout << j->getType() << " " << std::endl;
-	std::cout << i->getType() << " " << std::endl;
+	std::cout << i->getType() << std::endl;
+	std::cout << j->getType() << std::endl;
 	i->makeSound(); //will output the cat sound!
 	j->makeSound();
 	meta->makeSound();
@@ -23,14 +23,14 @@ int main()
 	delete i;
 	delete meta;
 
-	std::cout << std::endl << "Test: Wrong implementation test:" << std::endl << std::endl; 
+	std::cout << std::endl << "Test: Wrong implementation:" << std::endl << std::endl; 
 
 	const WrongAnimal* a = new WrongAnimal();
 	const WrongCat* b = new WrongCat();
 
 	std::cout << a->getType() << " " << std::endl;
 	std::cout << b->getType() << " " << std::endl;
-	a->makeSound(); //will output the cat sound!
+	a->makeSound();
 	b->makeSound();
 
 	delete b;

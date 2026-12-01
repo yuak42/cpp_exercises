@@ -35,7 +35,7 @@ Cat::~Cat()
 
 void Cat::makeSound() const
 {
-	std::cout << type << ": Some random animal noise." << std::endl;
+	std::cout << type << ": Miyav miyav" << std::endl;
 }
 
 std::string Cat::getType() const

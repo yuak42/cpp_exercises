@@ -12,10 +12,10 @@ class Animal
 		Animal();
 		Animal(const Animal& other);
 		Animal& operator=(const Animal& other);
-		~Animal();
+		virtual ~Animal();
 
 		// Public member functions
-		void makeSound() const;
+		virtual void makeSound() const;
 		std::string getType() const;
 };
 

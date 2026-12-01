@@ -35,7 +35,7 @@ Dog::~Dog()
 
 void Dog::makeSound() const
 {
-	std::cout << type << ": Some random animal noise." << std::endl;
+	std::cout << type << ": Hav hav" << std::endl;
 }
 
 std::string Dog::getType() const
