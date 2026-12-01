@@ -37,8 +37,3 @@ void Cat::makeSound() const
 {
 	std::cout << type << ": Miyav miyav" << std::endl;
 }
-
-std::string Cat::getType() const
-{
-	return type;
-}

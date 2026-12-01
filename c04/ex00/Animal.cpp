@@ -34,7 +34,7 @@ Animal::~Animal()
 // Public Member Functions
 void Animal::makeSound() const
 {
-	std::cout << type << ": Some random animal noise." << std::endl;
+	std::cout << type << ": Some animal noise." << std::endl;
 }
 
 std::string Animal::getType() const

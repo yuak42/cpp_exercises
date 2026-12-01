@@ -37,8 +37,3 @@ void Dog::makeSound() const
 {
 	std::cout << type << ": Hav hav" << std::endl;
 }
-
-std::string Dog::getType() const
-{
-	return type;
-}
