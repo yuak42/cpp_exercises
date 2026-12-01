@@ -1,14 +1,15 @@
 #include <iostream>
 
+#include "Animal.hpp"
 #include "Cat.hpp"
 
-Cat::Cat()
+Cat::Cat() : Animal()
 {
 	type = "Cat";
 	std::cout << "Default Constructor: " << type << " is constructed." << std::endl;
 }
 
-Cat::Cat(const Cat& other)
+Cat::Cat(const Cat& other) : Animal()
 {
 	type = other.type;
 	std::cout << "Copy Constructor: " << type << " is constructed." << std::endl;

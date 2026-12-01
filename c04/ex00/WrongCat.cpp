@@ -1,14 +1,15 @@
 #include <iostream>
 
+#include "WrongAnimal.hpp"
 #include "WrongCat.hpp"
 
-WrongCat::WrongCat()
+WrongCat::WrongCat() : WrongAnimal()
 {
 	type = "WrongCat";
 	std::cout << "Default Constructor: " << type << " is constructed." << std::endl;
 }
 
-WrongCat::WrongCat(const WrongCat& other)
+WrongCat::WrongCat(const WrongCat& other) : WrongAnimal()
 {
 	type = other.type;
 	std::cout << "Copy Constructor: " << type << " is constructed." << std::endl;
