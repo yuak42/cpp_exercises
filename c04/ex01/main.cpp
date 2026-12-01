@@ -4,37 +4,22 @@
 #include "Cat.hpp"
 #include "Dog.hpp"
 
-#include "WrongAnimal.hpp"
-#include "WrongCat.hpp"
-
 int main()
 {
-	const Animal* meta = new Animal();
-	const Animal* j = new Dog();
-	const Animal* i = new Cat();
-	
-	std::cout << i->getType() << std::endl;
-	std::cout << j->getType() << std::endl;
-	i->makeSound(); //will output the cat sound!
-	j->makeSound();
-	meta->makeSound();
-	
-	delete j;
-	delete i;
-	delete meta;
+	Animal zoo[6];
 
-	std::cout << std::endl << "Test: Wrong implementation:" << std::endl << std::endl; 
+	for (int i = 0 ; i < 3 ; ++i)
+		zoo[i] = Cat();
 
-	const WrongAnimal* a = new WrongAnimal();
-	const WrongCat* b = new WrongCat();
+	for (int i = 3 ; i < 6 ; ++i)
+		zoo[i] = Dog();
 
-	std::cout << a->getType() << " " << std::endl;
-	std::cout << b->getType() << " " << std::endl;
-	a->makeSound();
-	b->makeSound();
 
-	delete b;
-	delete a;
+	for (int i = 0 ; i < 3 ; ++i)
+		delete &zoo[i];
+
+	for (int i = 3 ; i < 6 ; ++i)
+		zoo[i] = &zoo[i];
 
 	return 0;
 }

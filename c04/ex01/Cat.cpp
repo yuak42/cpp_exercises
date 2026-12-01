@@ -1,11 +1,13 @@
 #include <iostream>
 
 #include "Animal.hpp"
+#include "Brain.hpp"
 #include "Cat.hpp"
 
 Cat::Cat() : Animal()
 {
 	type = "Cat";
+	brain = new Brain();
 	std::cout << "Default Constructor: " << type << " is constructed." << std::endl;
 }
 
