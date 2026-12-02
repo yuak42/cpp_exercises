@@ -33,7 +33,7 @@ Dog& Dog::operator=(const Dog& other)
 Dog::~Dog()
 {
 	delete brain;
-	std::cout << "Copy Constructor: " << type << " is destructed." << std::endl;
+	std::cout << "Destructor: " << type << " is destructed." << std::endl;
 }
 
 void Dog::makeSound() const

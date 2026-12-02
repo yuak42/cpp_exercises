@@ -9,11 +9,17 @@ int main()
 	int j = 2;
 	Animal* zoo[j];
 
-	for (int i = 0 ; i < j ; ++i)
+	for (int i = 0 ; i < j / 2 ; ++i)
+	{
 		zoo[i] = new Cat();
+		std::cout << std::endl;
+	}
 
 	for (int i = j / 2 ; i < j ; ++i)
+	{
 		zoo[i] = new Dog();
+		std::cout << std::endl;
+	}
 
 
 	for (int i = 0 ; i < j ; ++i)

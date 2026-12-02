@@ -24,5 +24,5 @@ Brain& Brain::operator=(const Brain& other)
 
 Brain::~Brain()
 {
-	std::cout << "Default Constructor: A brain is destructed." << std::endl;
+	std::cout << "Destructor: A brain is destructed." << std::endl;
 }
