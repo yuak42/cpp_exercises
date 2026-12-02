@@ -26,7 +26,7 @@ int main()
 	std::cout << std::endl << "Test: Wrong implementation:" << std::endl << std::endl; 
 
 	const WrongAnimal* a = new WrongAnimal();
-	const WrongCat* b = new WrongCat();
+	const WrongAnimal* b = new WrongCat();
 
 	std::cout << a->getType() << " " << std::endl;
 	std::cout << b->getType() << " " << std::endl;
