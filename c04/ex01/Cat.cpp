@@ -32,7 +32,8 @@ Cat& Cat::operator=(const Cat& other)
 
 Cat::~Cat()
 {
-	std::cout << "Copy Constructor: " << type << " is destructored." << std::endl;
+	delete brain;
+	std::cout << "Copy Constructor: " << type << " is destructed." << std::endl;
 }
 
 void Cat::makeSound() const

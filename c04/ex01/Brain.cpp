@@ -4,14 +4,14 @@
 
 Brain::Brain()
 {
-	std::cout << "Default Constructor: A brain is constructored." << std::endl;
+	std::cout << "Default Constructor: A brain is constructed." << std::endl;
 }
 
 Brain::Brain(const Brain& other)
 {
 	for (int i = 0 ; i < 100 ; ++i)
 		ideas[i] = other.ideas[i];
-	std::cout << "Copy Constructor: A brain is constructored." << std::endl;
+	std::cout << "Copy Constructor: A brain is constructed." << std::endl;
 }
 
 Brain& Brain::operator=(const Brain& other)
@@ -24,5 +24,5 @@ Brain& Brain::operator=(const Brain& other)
 
 Brain::~Brain()
 {
-	std::cout << "Default Constructor: A brain is destructored." << std::endl;
+	std::cout << "Default Constructor: A brain is destructed." << std::endl;
 }

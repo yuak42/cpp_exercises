@@ -28,7 +28,7 @@ Animal& Animal::operator=(const Animal& other)
 
 Animal::~Animal()
 {
-	std::cout << "Destructor: " << type << " is destructored." << std::endl;
+	std::cout << "Destructor: " << type << " is destructed." << std::endl;
 }
 
 // Public Member Functions
