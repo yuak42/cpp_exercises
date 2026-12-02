@@ -30,7 +30,7 @@ WrongCat& WrongCat::operator=(const WrongCat& other)
 
 WrongCat::~WrongCat()
 {
-	std::cout << "Copy Constructor: " << type << " is destructored." << std::endl;
+	std::cout << "Destructor: " << type << " is destructed." << std::endl;
 }
 
 void WrongCat::makeSound() const

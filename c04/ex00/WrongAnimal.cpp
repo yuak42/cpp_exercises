@@ -28,7 +28,7 @@ WrongAnimal& WrongAnimal::operator=(const WrongAnimal& other)
 
 WrongAnimal::~WrongAnimal()
 {
-	std::cout << "Destructor: " << type << " is destructored." << std::endl;
+	std::cout << "Destructor: " << type << " is destructed." << std::endl;
 }
 
 // Public Member Functions
