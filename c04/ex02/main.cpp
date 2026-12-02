@@ -9,5 +9,8 @@ int main()
 	Cat c;
 	Dog d;
 
+	c.makeSound();
+	d.makeSound();
+
 	return 0;
 }
