@@ -6,11 +6,27 @@
 
 int main()
 {
-	Cat c;
-	Dog d;
+	int j = 4;
+	Animal* zoo[j];
 
-	c.makeSound();
-	d.makeSound();
+	for (int i = 0 ; i < j / 2 ; ++i)
+	{
+		zoo[i] = new Cat();
+		std::cout << std::endl;
+	}
+
+	for (int i = j / 2 ; i < j ; ++i)
+	{
+		zoo[i] = new Dog();
+		std::cout << std::endl;
+	}
+
+
+	for (int i = 0 ; i < j ; ++i)
+		zoo[i]->makeSound();
+
+	for (int i = 0 ; i < j ; ++i)
+		delete zoo[i];
 
 	return 0;
 }
