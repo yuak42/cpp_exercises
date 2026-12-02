@@ -6,7 +6,7 @@
 
 int main()
 {
-	int j = 2;
+	int j = 4;
 	Animal* zoo[j];
 
 	for (int i = 0 ; i < j / 2 ; ++i)
@@ -21,6 +21,9 @@ int main()
 		std::cout << std::endl;
 	}
 
+
+	for (int i = 0 ; i < j ; ++i)
+		zoo[i]->makeSound();
 
 	for (int i = 0 ; i < j ; ++i)
 		delete zoo[i];
