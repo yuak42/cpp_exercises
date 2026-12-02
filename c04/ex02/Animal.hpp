@@ -15,7 +15,7 @@ class Animal
 		virtual ~Animal();
 
 		// Public member functions
-		virtual void makeSound() const;
+		virtual void makeSound() const = 0;
 		std::string getType() const;
 };
 
