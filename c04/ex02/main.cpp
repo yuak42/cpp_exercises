@@ -22,6 +22,11 @@ int main()
 	}
 
 	for (int i = 0 ; i < j ; ++i)
+	{
+		std::cout << zoo[i]->getType() << std::endl;
+	}
+
+	for (int i = 0 ; i < j ; ++i)
 		zoo[i]->makeSound();
 
 	for (int i = 0 ; i < j ; ++i)
