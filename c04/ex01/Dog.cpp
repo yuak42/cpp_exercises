@@ -14,6 +14,7 @@ Dog::Dog() : Animal()
 Dog::Dog(const Dog& other) : Animal()
 {
 	type = other.type;
+	brain = new Brain(*(other.brain));
 	std::cout << "Copy Constructor: Dog is constructed." << std::endl;
 }
 
@@ -26,6 +27,7 @@ Dog& Dog::operator=(const Dog& other)
 	}
 	std::cout << "Copy Assignment Operator: Dog will be assigned." << std::endl;
 	type = other.type;
+	brain = other.brain;
 	std::cout << "Copy Assignment Operator: Dog is assigned." << std::endl;
 	return *this;
 }

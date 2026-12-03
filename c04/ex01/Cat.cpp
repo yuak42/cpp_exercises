@@ -14,6 +14,7 @@ Cat::Cat() : Animal()
 Cat::Cat(const Cat& other) : Animal()
 {
 	type = other.type;
+	brain = new Brain(*(other.brain));
 	std::cout << "Copy Constructor: Cat is constructed." << std::endl;
 }
 
@@ -26,6 +27,7 @@ Cat& Cat::operator=(const Cat& other)
 	}
 	std::cout << "Copy Assignment Operator: Cat will be assigned." << std::endl;
 	type = other.type;
+	brain = other.brain;
 	std::cout << "Copy Assignment Operator: Cat is assigned." << std::endl;
 	return *this;
 }

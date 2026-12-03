@@ -27,5 +27,12 @@ int main()
 	for (int i = 0 ; i < j ; ++i)
 		delete zoo[i];
 
+
+	std::cout << std::endl << std::endl << "Test - deep copy" << std::endl << std::endl;
+
+	Cat a;
+
+	Cat b = a;
+
 	return 0;
 }
