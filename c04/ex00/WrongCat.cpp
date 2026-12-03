@@ -6,36 +6,36 @@
 WrongCat::WrongCat() : WrongAnimal()
 {
 	type = "WrongCat";
-	std::cout << "Default Constructor: " << type << " is constructed." << std::endl;
+	std::cout << "Default Constructor: WrongCat is constructed." << std::endl;
 }
 
 WrongCat::WrongCat(const WrongCat& other) : WrongAnimal()
 {
 	type = other.type;
-	std::cout << "Copy Constructor: " << type << " is constructed." << std::endl;
+	std::cout << "Copy Constructor: WrongCat is constructed." << std::endl;
 }
 
 WrongCat& WrongCat::operator=(const WrongCat& other)
 {
 	if (this == &other)
 	{
-		std::cout << "Copy Assignment Operator: " << type << " object is same with the given argument. No assignment." << std::endl;
+		std::cout << "Copy Assignment Operator: WrongCat object is same with the given argument. No assignment." << std::endl;
 		return *this;
 	}
-	std::cout << "Copy Assignment Operator: " << type << " will be assigned." << std::endl;
+	std::cout << "Copy Assignment Operator: WrongCat will be assigned." << std::endl;
 	type = other.type;
-	std::cout << "Copy Assignment Operator: " << type << " is assigned." << std::endl;
+	std::cout << "Copy Assignment Operator: WrongCat is assigned." << std::endl;
 	return *this;
 }
 
 WrongCat::~WrongCat()
 {
-	std::cout << "Destructor: " << type << " is destructed." << std::endl;
+	std::cout << "Destructor: WrongCat is destructed." << std::endl;
 }
 
 void WrongCat::makeSound() const
 {
-	std::cout << type << ": Miyav miyav." << std::endl;
+	std::cout << "WrongCat: Miyav miyav." << std::endl;
 }
 
 std::string WrongCat::getType() const

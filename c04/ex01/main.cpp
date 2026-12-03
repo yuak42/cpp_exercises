@@ -21,7 +21,6 @@ int main()
 		std::cout << std::endl;
 	}
 
-
 	for (int i = 0 ; i < j ; ++i)
 		zoo[i]->makeSound();
 

@@ -6,34 +6,34 @@
 Cat::Cat() : Animal()
 {
 	type = "Cat";
-	std::cout << "Default Constructor: " << type << " is constructed." << std::endl;
+	std::cout << "Default Constructor: Cat is constructed." << std::endl;
 }
 
 Cat::Cat(const Cat& other) : Animal()
 {
 	type = other.type;
-	std::cout << "Copy Constructor: " << type << " is constructed." << std::endl;
+	std::cout << "Copy Constructor: Cat is constructed." << std::endl;
 }
 
 Cat& Cat::operator=(const Cat& other)
 {
 	if (this == &other)
 	{
-		std::cout << "Copy Assignment Operator: " << type << " object is same with the given argument. No assignment." << std::endl;
+		std::cout << "Copy Assignment Operator: Cat object is same with the given argument. No assignment." << std::endl;
 		return *this;
 	}
-	std::cout << "Copy Assignment Operator: " << type << " will be assigned." << std::endl;
+	std::cout << "Copy Assignment Operator: Cat will be assigned." << std::endl;
 	type = other.type;
-	std::cout << "Copy Assignment Operator: " << type << " is assigned." << std::endl;
+	std::cout << "Copy Assignment Operator: Cat is assigned." << std::endl;
 	return *this;
 }
 
 Cat::~Cat()
 {
-	std::cout << "Destructor: " << type << " is destructed." << std::endl;
+	std::cout << "Destructor: Cat is destructed." << std::endl;
 }
 
 void Cat::makeSound() const
 {
-	std::cout << type << ": Miyav miyav" << std::endl;
+	std::cout << "Cat Miyav miyav" << std::endl;
 }
