@@ -6,7 +6,7 @@
 
 int main()
 {
-	int j = 4;
+	int j = 2;
 	Animal* zoo[j];
 
 	for (int i = 0 ; i < j / 2 ; ++i)

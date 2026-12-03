@@ -27,8 +27,7 @@ Dog& Dog::operator=(const Dog& other)
 	}
 	std::cout << "Copy Assignment Operator: Dog will be assigned." << std::endl;
 	type = other.type;
-	delete brain;
-	brain = new Brain(*(other.brain));
+	*brain = *(other.brain);
 	std::cout << "Copy Assignment Operator: Dog is assigned." << std::endl;
 	return *this;
 }
