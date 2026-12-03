@@ -34,5 +34,7 @@ int main()
 
 	Cat b = a;
 
+	b = a;
+
 	return 0;
 }
